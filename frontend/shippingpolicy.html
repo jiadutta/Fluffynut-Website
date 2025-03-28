@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FluffyNut - Home</title>
+    <link rel="stylesheet" href="HomeStyles.css" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Boogaloo&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/png" href="images/logo.png" />
+    <!-- Logo in tab header -->
+  </head>
+  <body>
+    <!-- Sticky Navbar -->
+
+    <nav class="navbar">
+      <div id="top-left-logo">
+        <a href="index.html"><img src="images/logo.png" /></a>
+      </div>
+      <div class="hamburger" onclick="toggleMenu()">
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+      </div>
+
+      <ul class="navbar-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="#aboutus">About Us</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="getinvolved.html">Get Involved</a></li>
+        <li><a href="marketplace.html">Marketplace</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </nav>
+
+    <div class="container">
+      <section class="tnc">
+        <h1>Shipping Policy</h1>
+        <p></p>
+        <h2>1. General</h2>
+        <p>
+          Subject to stock availability. We try to maintain accurate stock
+          counts on our website but from time-to-time there may be a stock
+          discrepancy and we will not be able to fulfill all your items at time
+          of purchase. In this instance, we will fulfill the available products
+          to you, and contact you about whether you would prefer to await
+          restocking of the backordered item or if you would prefer for us to
+          process a refund.
+        </p>
+        <h2>2. Shipping Costs</h2>
+        <p>
+          Shipping costs are calculated during checkout based on weight,
+          dimensions and destination of the items in the order. Payment for
+          shipping will be collected with the purchase. This price will be the
+          final price for shipping cost to the customer.
+        </p>
+        <h2>3. Returns</h2>
+        <p>Please refer to our Refund and Returns Policy.</p>
+        <h2>4. Delivery Terms</h2>
+        <h3>4.1 Transit Time Domestically</h3>
+        <p>In general, domestic shipments are in transit for 2 – 7 days</p>
+        <h3>4.2 Transit time Internationally</h3>
+        <p>We do not ship internationally.</p>
+        <h3>4.3 Dispatch Time</h3>
+        <p>
+          Orders are usually dispatched within 2 business days of payment of
+          order We operate Monday – Friday during standard business hours,
+          except on national holidays at which time the office will be closed.
+          In these instances, we take steps to ensure shipment delays will be
+          kept to a minimum.
+        </p>
+        <h3>4.4 Change Of Delivery Address</h3>
+        <p>
+          For change of delivery address requests, we are able to change the
+          address at any time before the order has been dispatched.
+        </p>
+        <h3>4.5 Items Out Of Stock</h3>
+        <p>
+          If an item is out of stock, we will cancel and refund the out-of-stock
+          items and dispatch the rest of the order.
+        </p>
+        <h3>4.6 Delivery Time Exceeded</h3>
+        <p>
+          If delivery time has exceeded the forecasted time, please contact us
+          so that we can conduct an investigation
+        </p>
+        <h2>5. Tracking Notifications</h2>
+        <p>
+          You may contact us via email for updates on your order. We do not have
+          an automated system to track your order.
+        </p>
+        <h2>6. Cancellations</h2>
+        <p>
+          If you change your mind before you have received your order, we are
+          able to accept cancellations at any time before the order has been
+          dispatched. If an order has already been dispatched, please refer to
+          our refund policy.
+        </p>
+        <h2>7. Insurance</h2>
+        <p>
+          Parcels are insured for loss and damage up to the value as stated by
+          the courier.
+        </p>
+        <h3>7.1 Process for parcel damaged in-transit</h3>
+        <p>
+          We will process a refund or replacement as soon as the courier has
+          completed their investigation into the claim. We will process a refund
+          or replacement as soon as the courier has conducted an investigation
+          and deemed the parcel lost.
+        </p>
+        <h2>8. Customer service</h2>
+        <p>
+          For all customer service enquiries, please email us at
+          fluffynut.foundation@gmail.com
+        </p>
+      </section>
+    </div>
+
+    <style>
+      /* Container styling */
+      .container {
+        max-width: 1200px;
+        margin: 50px auto;
+        padding: 20px;
+        background: rgba(
+          255,
+          255,
+          255,
+          0.521
+        ); /* White with slight transparency */
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        border-radius: 5px;
+        text-align: left;
+      }
+
+      /* Headings */
+      .container h1 {
+        padding-left: 20px;
+        font-size: 40px; /* Largest heading */
+        margin-bottom: 20px;
+      }
+      .container h2 {
+        padding-left: 20px;
+        font-size: 25px; /* Smaller than h1 */
+        margin-bottom: 15px;
+      }
+      .container h3 {
+        color: rgb(104, 104, 104);
+        padding-left: 20px;
+        font-size: 18px; /* Smaller than h1 */
+        margin-bottom: 15px;
+      }
+
+      /* Paragraph styling for good spacing and line height */
+      .container p {
+        padding-left: 20px;
+        font-size: 1em;
+        line-height: 1.6;
+        margin-bottom: 15px;
+      }
+
+      /* Responsive adjustments */
+      @media (max-width: 600px) {
+        .container {
+          width: 90%;
+          padding: 15px;
+          margin: 20px auto;
+        }
+        .container h1 {
+          font-size: 2em;
+        }
+        .container h2 {
+          font-size: 1.5em;
+        }
+        .container p {
+          font-size: 0.9em;
+        }
+      }
+    </style>
+
+    <style>
+      body {
+        background-image: url("images/background4.png");
+      }
+    </style>
+
+    <section id="footerlinks">
+      <ul class="footer-links">
+        <li><a href="termsandconditions.html">Terms and Conditions</a></li>
+        <li><a href="shippingpolicy.html">Shipping Policy</a></li>
+        <li><a href="returnpolicy.html">Return And Refund Policy</a></li>
+        <li><a href="privacypolicy.html">Privacy Policy</a></li>
+      </ul>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <p>© 2023 FluffyNut. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Blog Post</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" type="image/png" href="images/logo.png" />
+    <!-- Logo in tab header -->
+  </head>
+  <body>
+    <!-- Loading Animation -->
+    <div id="loader">
+      <div class="spinner"></div>
+    </div>
+
+    <nav class="navbar">
+      <div id="top-left-logo">
+        <a href="index.html"><img src="images/logo.png" /></a>
+      </div>
+      <div class="hamburger" onclick="toggleMenu()">
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+      </div>
+
+      <ul class="navbar-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#aboutus">About Us</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="getinvolved.html">Get Involved</a></li>
+        <li><a href="marketplace.html">Marketplace</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </nav>
+
+    <section id="blog-post" class="content">
+      <h1 id="blog-title"></h1>
+      <img id="blog-image" class="featured-image" src="" />
+      <div id="blog-content"></div>
+    </section>
+
+    <script>
+      async function fetchBlogPost() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const postId = urlParams.get("id");
+
+        try {
+          const response = await fetch(
+            `http://localhost/fluffynut/wp-json/wp/v2/blog/${postId}?_embed`
+          );
+          const blog = await response.json();
+
+          document.getElementById("blog-title").textContent =
+            blog.title.rendered;
+          document.getElementById("blog-image").src = blog.featured_media
+            ? blog._embedded["wp:featuredmedia"][0].source_url
+            : "placeholder.jpg";
+          document.getElementById("blog-content").innerHTML =
+            blog.content.rendered;
+        } catch (error) {
+          console.error("Error fetching blog post:", error);
+        }
+      }
+
+      fetchBlogPost();
+    </script>
+
+    <section id="footerlinks">
+      <ul class="footer-links">
+        <li><a href="termsandconditions.html">Terms and Conditions</a></li>
+        <li><a href="shippingpolicy.html">Shipping Policy</a></li>
+        <li><a href="returnpolicy.html">Return And Refund Policy</a></li>
+        <li><a href="privacypolicy.html">Privacy Policy</a></li>
+      </ul>
+    </section>
+
+    <style>
+      body {
+        background-image: url("images/background4.png");
+      }
+    </style>
+
+    <!-- Footer -->
+    <footer>
+      <p>© 2023 FluffyNut. All rights reserved.</p>
+    </footer>
+  </body>
+</html>

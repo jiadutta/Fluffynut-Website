@@ -1,0 +1,756 @@
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+*{font-family:Arial, Helvetica, sans-serif;}
+
+/* Body Styling */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #fdff9e;
+}
+
+/* Footer Styling */
+footer {
+    background-color: #ffffff;
+    color: black;
+    text-align: center;
+    padding: 10px;
+}
+
+#footerlinks {
+    background-color: #ffffff;
+    padding-top: 10px;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.footer-links li {
+    margin: 0 15px;
+}
+
+.footer-links a {
+    text-decoration: none;
+    color: #333;
+    font-size: 16px;
+    transition: color 0.3s;
+}
+
+.footer-links a:hover {
+    color: #007bff;
+}
+
+@media (max-width: 768px) {
+    .footer-links {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .footer-links li {
+        margin-bottom: 10px;
+    }
+}
+
+/* Sections Styling */
+section.content, .section {
+    padding: 0;
+    text-align: center;
+    width: 100%;
+    margin: 0;
+}
+
+
+/* Navbar Styling */
+.navbar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    background-color: transparent;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: none;
+}
+
+
+
+#top-left-logo a,
+#top-left-logo a:focus,
+#top-left-logo a:hover,
+#top-left-logo a:active {
+    text-decoration: none;
+    box-shadow: none;
+    outline: none;
+    background-color: #ffffff00;
+}
+
+#top-left-logo a img {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 80px;
+    height: 70px;
+    box-shadow: none;
+    outline: none;
+}
+
+
+
+/* Navbar links styling */
+.navbar-links {
+    display: flex;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.navbar-links li {
+    margin: 0 15px;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: black;
+    font-size: 18px;
+    padding: 10px;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+.navbar a:hover {
+    background-color: #444;
+}
+
+/* Hamburger icon */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: space-around;
+    height: 20px;
+    width: 25px;
+    cursor: pointer;
+}
+
+.hamburger .bar {
+    width: 100%;
+    height: 4px;
+    background-color: black;
+    margin: 3px 0;
+}
+
+/* Responsive Design for Hamburger Menu */
+@media (max-width: 768px) {
+    .navbar {
+        position: relative; /* Ensure the dropdown positions relative to the navbar */
+    }
+
+    .hamburger {
+        display: flex;
+        margin-left: auto;
+    }
+
+    .navbar-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 50px; /* Position right below the hamburger icon */
+        right: 0; /* Align to the right side of the screen */
+        background-color: #fff;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        width: 180px; /* Adjusted width for better visual balance */
+        border-radius: 5px;
+        z-index: 1000; /* Ensure it stays on top */
+    }
+
+    .navbar-links.active {
+        display: flex;
+    }
+
+    .navbar-links li {
+        margin: 10px 0;
+        text-align: center;
+    }
+
+    .navbar-links a {
+        color: black;
+        padding: 10px;
+        display: block;
+        text-decoration: none;
+    }
+
+    .navbar-links a:hover {
+        background-color: #eee;
+    }
+}
+
+
+/* Loader Styling */
+#loader {
+    position: fixed;
+    top: 50%; /* Center vertically */
+    left: 50%; /* Center horizontally */
+    transform: translate(-50%, -50%); /* Adjust for centering */
+    background-color: transparent; /* Make it transparent for a cleaner look */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.spinner {
+    border: 8px solid #f3f3f3;
+    border-top: 8px solid #0073e6;
+    border-radius: 50%;
+    width: 80px;
+    height: 80px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Hide the blog content initially */
+#blog-posts {
+    display: none;
+}
+
+/* Ensure the loader is hidden by default */
+#loader {
+    display: none;
+}
+
+
+
+/* Blog grid layout */
+.blog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Responsive and uniform width */
+    gap: 20px; /* Reduced gap for tighter alignment */
+    justify-content: center;
+    padding: 20px;
+    max-width: 1200px; /* Consistent grid width */
+    margin: 0 auto; /* Center the entire grid */
+}
+
+/* Blog post card */
+.blog-post {
+    margin: 10px auto; /* Reduced margin to decrease space between cards */
+    padding: 15px;
+    border: 1px solid #ddd;
+    background-color: #ffffff8a;
+    border-radius: 8px;
+    text-align: center;
+    transition: transform 0.2s;
+    height: auto; /* Let the height adjust dynamically */
+    width: 100%; /* Make the card take full column width */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+}
+
+.blog-post:hover {
+    transform: scale(1.03);
+}
+
+/* Featured Image */
+.featured-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px 8px 0 0;
+}
+
+/* Blog Title */
+.blog-post h2 {
+    font-size: 20px;
+    margin: 8px 0;
+    padding: 5px;
+}
+
+.blogshead h1 {
+    font-family: "Boogaloo", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    letter-spacing: 12px;
+    font-size: 100px;
+    text-align: center;
+    padding: 10px;
+    -webkit-text-stroke: 2px #fff;
+    text-shadow: 2px 2px 4px rgb(255, 255, 255);
+    opacity: 1 !important; 
+}
+
+.blogshead{
+    background-color: #ffffff34;
+    background-image: url("images/blogheader.png");
+    border: 2px solid #333; /* Adds a solid border */
+    border-radius: 5px; /* Optional: Rounds the corners */
+    margin: 0 auto;
+    
+}
+
+
+
+/* Blog Excerpt */
+.blog-post p {
+    margin: 5px 0;
+    padding: 5px;
+    color: #333;
+    font-size: 16px;
+    text-align: justify;
+}
+
+/* Read More Button */
+.read-more {
+    margin: 10px auto;
+    padding: 8px 12px;
+    background-color: #0073e6;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background-color 0.2s;
+}
+
+.read-more:hover {
+    background-color: #005bb5;
+}
+
+/* Individual Blog Post Page */
+#blog-post {
+    margin: 60px auto;
+    padding: 10px;
+    max-width: 900px;
+    background-color: rgba(255, 255, 255, 0.651);
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+#blog-post h1 {
+    font-size: 35px;
+    margin-bottom: 10px;
+    padding-top: 0px;
+}
+
+#blog-posts h1 {
+    font-size: 35px;
+    margin-bottom: 10px;
+    padding-top: 25px;
+}
+
+#blog-post div {
+    line-height: 1.6;
+    color: #333;
+}
+
+#blog-post p {
+    margin: 10px 0;
+    font-size: 18px;
+}
+
+#blog-post a {
+    display: inline-block;
+    margin-top: 10px;
+    color: #0073e6;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+#blog-post a:hover {
+    text-decoration: underline;
+}
+
+#blog-content{
+    padding: 40px;
+    text-align: justify;
+}
+
+#blog-image{
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 15px;
+    border-radius: 8px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .blog-post {
+        width: 100%; /* Full width on small screens */
+        margin: 10px auto;
+    }
+
+    .blog-grid {
+        padding: 10px;
+    }
+
+    .read-more {
+        margin: 8px auto;
+        width: 80%;
+    }
+}
+
+
+/* MARKETPLACE */
+
+.markethead h1 {
+    font-family: "Boogaloo", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    letter-spacing: 12px;
+    font-size: 100px;
+    text-align: center;
+    padding: 10px;
+    -webkit-text-stroke: 2px #fff;
+    text-shadow: 2px 2px 4px rgb(255, 255, 255);
+    opacity: 1 !important; 
+}
+
+.markethead{
+    background-color: #ffffff34;
+    background-image: url("images/blogheader.png");
+    border: 2px solid #333; /* Adds a solid border */
+    border-radius: 5px; /* Optional: Rounds the corners */
+    margin: 0 auto;
+    
+}
+
+#marketplace-text{
+    margin-left: 350px;
+    margin-right:350px;
+    margin-top: 50px;
+    font-size: 23px;
+    text-align: justify;
+    line-height: 50px;
+}
+
+@media (max-width: 1024px) {
+    .markethead h1 {
+        font-size: 70px; /* Reduce size */
+        letter-spacing: 8px;
+        padding: 8px;
+    }
+
+    #marketplace-text {
+        margin-left: 150px;
+        margin-right: 150px;
+        font-size: 20px;
+        line-height: 40px;
+    }
+}
+
+@media (max-width: 768px) {
+    .markethead h1 {
+        font-size: 50px; /* Smaller for tablets */
+        letter-spacing: 5px;
+        padding: 6px;
+    }
+
+    #marketplace-text {
+        margin-left: 50px;
+        margin-right: 50px;
+        font-size: 18px;
+        line-height: 35px;
+    }
+}
+
+@media (max-width: 480px) {
+    .markethead h1 {
+        font-size: 35px; /* Smallest for mobile */
+        letter-spacing: 3px;
+        padding: 5px;
+    }
+
+    #marketplace-text {
+        margin-left: 20px;
+        margin-right: 20px;
+        font-size: 16px;
+        line-height: 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    .markethead h1 {
+        font-size: 70px; /* Keep font size readable */
+        letter-spacing: 8px;
+        padding: 8px;
+        text-align: center;
+        display: block;
+        white-space: pre-line; /* Allows text to break */
+    }
+}
+
+@media (max-width: 480px) {
+    .markethead h1 {
+        font-size: 60px; /* Keep it large enough */
+        letter-spacing: 5px;
+        padding: 6px;
+        text-align: center;
+    }
+}
+
+
+
+
+/* Marketplace Grid */
+#marketplace-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    justify-content: center;
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+#marketplace-itemstext{
+    font-size: 30px;
+}
+
+/* Marketplace Item Card */
+.item-card {
+    margin: 15px;
+    padding: 20px;
+    border: 1px solid #dddddd;
+    background-color: #ffffff98;
+    border-radius: 8px;
+    text-align: left;
+    width: 300px;
+    height: auto;
+    display: inline-block;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s;
+}
+
+.item-card:hover {
+    transform: scale(1.05);
+}
+
+.featured-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.order-button {
+    margin: 10px auto;
+    padding: 8px 12px;
+    background-color: #0073e6;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background-color 0.2s;
+}
+
+.order-button:hover {
+    background-color: #005bb5;
+}
+
+.coming-soon {
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    margin: 50px 0;
+    color: #555;
+}
+
+/* Contact Form Styling */
+#contact-text{
+    text-align: center;
+    font-size: 27px;
+}
+
+.contact-container {
+    background-image: url("images/background4.png");
+    background-size: cover;
+    max-width: 600px;
+    margin: 50px auto;
+    padding: 20px;
+    background-color: rgb(252, 243, 255);
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.contact-container h1 {
+    margin-bottom: 10px;
+}
+
+.contact-container p {
+    margin-bottom: 20px;
+}
+
+.contact-form label {
+    display: block;
+    margin: 10px 0 5px;
+    font-weight: bold;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 5px 0 10px;
+    border: 1px solid #dddddd00;
+    border-radius: 4px;
+}
+
+.contact-form button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    background-color: #143fff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.contact-form button:hover {
+    background-color: #005bb5;
+}
+
+#responseMessage {
+    margin-top: 15px;
+    color: green;
+    font-weight: bold;
+}
+
+#talktoustext h1{
+    font-size: 40px;
+    text-align: center;
+}
+
+#talktoustext p{
+    font-size: 20px;
+    text-align: center;
+    
+}
+
+
+.social-links {
+    margin: 20px 0;
+    text-align: center;
+}
+
+.social-links a {
+    margin: 0 10px;
+    color: #3b5998;
+    font-size: 30px;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.social-links a:hover {
+    color: #0077b5;
+}
+
+.social-links a:nth-child(1):hover {
+    color: #3b5998; /* Facebook */
+}
+
+.social-links a:nth-child(2):hover {
+    color: #0077b5; /* LinkedIn */
+}
+
+.social-links a:nth-child(3):hover {
+    color: #E4405F; /* Instagram */
+}
+
+.get-involved-container {
+    text-align: center;
+    margin-top: 20px;
+    margin-right: auto;
+    margin-bottom: 20px;
+    margin-left: auto;
+    max-width: 1800px;
+    background-color: rgba(255, 255, 255, 0.541);
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.message-section p {
+    text-align: left;
+    font-size: 18px;
+    line-height: 1.5px;
+    color: #333;
+    margin: 10px 0;
+    line-height: 1.5;
+}
+
+#donate-button {
+    text-align: center;
+    display: inline-block;
+    margin: auto;
+    padding: 12px 24px;
+    background-color: #007bff;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 18px;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+#donate-button:hover {
+    background-color: #0056b3;
+}
+
+.get-involved-container h2 {
+    margin-top: 30px;
+    font-weight: bold;
+}
+
+.get-involved-container p {
+    margin-bottom: 10px;
+}
+
+.get-involved-container button {
+    background-color: #007bff;
+    font-weight: bold;
+    font-size: 27px;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    margin-top: 10px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.get-involved-container button:hover {
+    background-color: #0056b3;
+}
+
+textarea {
+    width: 100%;
+    height: 80px;
+    padding: 8px;
+    margin: 8px 0;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}

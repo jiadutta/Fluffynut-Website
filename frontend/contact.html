@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FluffyNut - Contact Us</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Boogaloo&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/png" href="images/logo.png" />
+    <link rel="icon" type="image/png" href="images/logo.png" />
+    <!-- Logo in tab header -->
+  </head>
+  <body>
+    <!-- Sticky Navbar -->
+
+    <nav class="navbar">
+      <div id="top-left-logo">
+        <a href="index.html"><img src="images/logo.png" /></a>
+      </div>
+      <div class="hamburger" onclick="toggleMenu()">
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+      </div>
+
+      <ul class="navbar-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#aboutus">About Us</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="getinvolved.html">Get Involved</a></li>
+        <li><a href="marketplace.html">Marketplace</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </nav>
+    </br>
+</br>
+</br>
+</br>
+</br>
+
+    <div class="blogshead"><h1 id="blogh1">CONTACT US</h1></div>
+    </br>
+    </br>
+      <p id="contact-text">We would love to hear from you! Please fill out the form below.</p>
+      <div class="contact-container">
+        <form id="contactForm" class="contact-form">
+          <label for="name">Name</label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Your name"
+            required
+          />
+
+          <label for="email">Email</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Your email"
+            required
+          />
+
+          <label for="message">Message</label>
+          <textarea
+            id="message"
+            name="message"
+            placeholder="Your message"
+            required
+          ></textarea>
+
+          <button type="submit">Send Message</button>
+          <p id="responseMessage"></p>
+        </form>
+      </div>
+
+      <script>
+        // Handle form submission
+        document
+          .getElementById("contactForm")
+          .addEventListener("submit", async function (e) {
+            e.preventDefault();
+
+            const name = document.getElementById("name").value;
+            const email = document.getElementById("email").value;
+            const message = document.getElementById("message").value;
+
+            try {
+              const response = await fetch(
+                "http://localhost:3000/api/contact",
+                {
+                  method: "POST",
+                  headers: {
+                    "Content-Type": "application/json",
+                  },
+                  body: JSON.stringify({ name, email, message }),
+                }
+              );
+
+              console.log("Response Status:", response.status);
+              console.log("Response OK:", response.ok);
+
+              if (!response.ok) {
+                throw new Error("Server returned an error");
+              }
+
+              const result = await response.json();
+              console.log("Response Result:", result);
+              document.getElementById("responseMessage").innerText =
+                result.message;
+              document.getElementById("contactForm").reset();
+            } catch (error) {
+              console.error("Error submitting form:", error);
+              document.getElementById("responseMessage").innerText =
+                "An error occurred. Please try again.";
+            }
+          });
+      </script>
+
+<div id="talktoustext"><h1>Talk to us</h1>
+<br />
+<p>Reach us at</p>
+<br />
+<p>fluffynut.foundation@gmail.com</p>
+<br />
+<br />
+</div>
+
+      <div class="social-links">
+        <a
+          href="https://www.facebook.com/fluffynut.foundation/"
+          target="_blank"
+        >
+          <i class="fab fa-facebook-square"></i>
+        </a>
+        <a
+          href="https://www.linkedin.com/company/the-indie-guardians-trust/"
+          target="_blank"
+        >
+          <i class="fab fa-linkedin"></i>
+        </a>
+        <a
+          href="https://www.instagram.com/fluffynut.foundation/"
+          target="_blank"
+        >
+          <i class="fab fa-instagram-square"></i>
+        </a>
+      </div>
+
+      <!-- Font Awesome CDN -->
+      <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      />
+    </body>
+
+    <section id="footerlinks">
+      <ul class="footer-links">
+        <li><a href="termsandconditions.html">Terms and Conditions</a></li>
+        <li><a href="shippingpolicy.html">Shipping Policy</a></li>
+        <li><a href="returnpolicy.html">Return And Refund Policy</a></li>
+        <li><a href="privacypolicy.html">Privacy Policy</a></li>
+      </ul>
+    </section>
+
+    <style>
+        body {
+            background-color: rgb(250, 245, 255);
+          background-image: url("images/background2.png");
+        }
+      </style>
+
+    <!-- Footer -->
+    <footer>
+      <p>© 2023 FluffyNut. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

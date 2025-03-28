@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FluffyNut - Get Involved</title>
+    <link rel="stylesheet" href="GetInvolvedStyles.css" />
+    <link rel="stylesheet" href="styles.css" />  
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Boogaloo&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/png" href="images/logo.png" />
+    <!-- Logo in tab header -->
+  </head>
+  <body>
+
+    <style>
+      body {
+        background-color: rgb(192, 255, 234);
+        background-image: url("images/background2.png");
+      }
+    </style>
+
+    <!-- Sticky Navbar -->
+    <nav class="navbar">
+      <div id="top-left-logo">
+        <a href="index.html"><img src="images/logo.png" /></a>
+      </div>
+      <div class="hamburger" onclick="toggleMenu()">
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+      </div>
+
+      <ul class="navbar-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#aboutus">About Us</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="getinvolved.html">Get Involved</a></li>
+        <li><a href="marketplace.html">Marketplace</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </nav>
+
+  </br>
+  </br>
+  </br>
+  </br>
+  </br>
+
+    <div class="blogshead"><h1 id="blogh1">GET INVOLVED</h1></div>
+
+    <!-- Message Section -->
+    <div class="get-involved-container">
+      <div class="message-section">
+        <p class="top-message">
+          FluffyNut is dedicated to making a difference in the lives of animals
+          in need. We actively seek compassionate individuals to join our
+          community of volunteers, foster parents, and adopters who are
+          committed to giving animals a second chance at life. Whether you can
+          offer your time, your home, or your resources, every contribution
+          makes a significant impact. Our mission is to rescue, rehabilitate,
+          and rehome animals who have been abandoned, neglected, or mistreated.
+          By working together, we can create a safe and loving environment for
+          countless animals and help them find forever homes. Your involvement,
+          no matter how big or small, goes a long way in saving lives and
+          spreading compassion.
+        </p>
+        <p class="donation-message">
+          Your donation goes toward helping rescuers, foster parents, and
+          volunteers who tirelessly rescue animals, provide them with medical
+          care and shelter, and get them adopted into good homes.
+        </p>
+      </div>
+    </br>
+      <a
+      href="https://pages.razorpay.com/fluffynut"
+      target="_blank"
+      id="donate-button"
+      >Donate Now</a
+    >
+    </div>
+
+    <!-- Adoption Section -->
+    <div class="get-involved-container">
+      <h2>Pets Up for Adoption/Fostering</h2>
+      <div id="animalCards" class="animal-cards"></div>
+    </div>
+
+    <!-- Adopt/Foster Form Modal -->
+    <div id="adoptFormContainer" class="modal">
+      <div class="modal-content">
+        <span
+          onclick="document.getElementById('adoptFormContainer').style.display='none'"
+          class="close"
+          >&times;</span
+        >
+        <h2>Adopt/Foster</h2>
+        <form id="adoptForm" onsubmit="submitAdoptForm(event)">
+          <input type="hidden" id="animalName" name="animalName" />
+          <label for="adopterName">Name</label>
+          <input type="text" id="adopterName" name="name" required />
+
+          <label for="adopterPhone">Phone</label>
+          <input type="text" id="adopterPhone" name="phone" required />
+
+          <label for="adopterEmail">Email</label>
+          <input type="email" id="adopterEmail" name="email" required />
+
+          <button type="submit">Submit</button>
+          <p id="adoptResponse" style="margin-top: 10px"></p>
+          <!-- Success/Failure message -->
+        </form>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+      async function fetchAnimals() {
+        try {
+          const response = await fetch(
+            "http://localhost/fluffynut/wp-json/wp/v2/get_involved_entries?per_page=50"
+          );
+          const animals = await response.json();
+          const cardsContainer = document.getElementById("animalCards");
+
+          animals.forEach((animal) => {
+            const imageUrl =
+              animal.featured_image_url || "https://via.placeholder.com/300";
+            const card = document.createElement("div");
+            card.classList.add("animal-card");
+
+            card.innerHTML = `
+                        <img src="${imageUrl}" alt="${animal.title.rendered}" class="animal-image">
+                        <h3>${animal.title.rendered}</h3>
+                        <p>${animal.content.rendered}</p>
+                        <button id="adoptbutton" onclick="openAdoptForm('${animal.title.rendered}')">Adopt/Foster</button>
+                    `;
+
+            cardsContainer.appendChild(card);
+          });
+        } catch (error) {
+          console.error("Error fetching animals:", error);
+        }
+      }
+
+      function openAdoptForm(animalName) {
+        const formContainer = document.getElementById("adoptFormContainer");
+        const animalInput = document.getElementById("animalName");
+        animalInput.value = animalName;
+        formContainer.style.display = "block";
+      }
+
+      async function submitAdoptForm(event) {
+        event.preventDefault();
+
+        const name = document.getElementById("adopterName").value;
+        const phone = document.getElementById("adopterPhone").value;
+        const email = document.getElementById("adopterEmail").value;
+        const animalName = document.getElementById("animalName").value;
+        const responseMessage = document.getElementById("adoptResponse");
+
+        try {
+          const response = await fetch("http://localhost:3000/api/adopt", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ name, phone, email, animalName }),
+          });
+
+          if (!response.ok)
+            throw new Error("Failed to submit adoption request");
+
+          const result = await response.json();
+          responseMessage.innerText = result.message;
+          responseMessage.style.color = "green";
+          document.getElementById("adoptForm").reset();
+
+          setTimeout(() => {
+            responseMessage.innerText = "";
+            document.getElementById("adoptFormContainer").style.display =
+              "none";
+          }, 3000);
+        } catch (error) {
+          console.error("Error submitting adoption form:", error);
+          responseMessage.innerText =
+            "Failed to submit adoption request. Please try again.";
+          responseMessage.style.color = "red";
+        }
+      }
+
+      fetchAnimals();
+    </script>
+
+    <!-- Volunteer Section -->
+    <div class="get-involved-container" id="volunteer">
+      <h2>VOLUNTEER FORM</h2>
+      </br>
+      <p>
+        Fill out this form if you want us to reach out to you for volunteering
+        opportunities.
+      </p>
+      <button onclick="openVolunteerForm()">Volunteer</button>
+    </br>
+  </br>
+    </div>
+
+    <!-- Volunteer Form Modal -->
+    <div id="volunteerFormContainer" class="modal">
+      <div class="modal-content">
+        <span
+          onclick="document.getElementById('volunteerFormContainer').style.display='none'"
+          class="close"
+          >&times;</span
+        >
+        <h2>Volunteer Sign-Up</h2>
+        <form id="volunteerForm" onsubmit="submitVolunteerForm(event)">
+          <label for="volunteerName">Name</label>
+          <input type="text" id="volunteerName" name="name" required />
+
+          <label for="volunteerEmail">Email</label>
+          <input type="email" id="volunteerEmail" name="email" required />
+
+          <label for="volunteerPhone">Phone</label>
+          <input type="text" id="volunteerPhone" name="phone" required />
+
+          <label for="volunteerSkills">Skills</label>
+          <textarea
+            id="volunteerSkills"
+            name="skills"
+            placeholder="Mention your skills and experience"
+            required
+          ></textarea>
+
+          <button type="submit">Submit</button>
+          <p id="volunteerResponse" style="margin-top: 10px"></p>
+          <!-- Success/Failure message -->
+        </form>
+      </div>
+    </div>
+
+    <script>
+      // Open the Volunteer Form Modal
+      function openVolunteerForm() {
+        document.getElementById("volunteerFormContainer").style.display =
+          "block";
+      }
+
+      // Submit the Volunteer Form
+      async function submitVolunteerForm(event) {
+        event.preventDefault();
+
+        const name = document.getElementById("volunteerName").value;
+        const email = document.getElementById("volunteerEmail").value;
+        const phone = document.getElementById("volunteerPhone").value;
+        const skills = document.getElementById("volunteerSkills").value;
+
+        try {
+          const response = await fetch("http://localhost:3000/api/volunteer", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ name, email, phone, skills }),
+          });
+
+          if (!response.ok) throw new Error("Failed to submit volunteer form");
+
+          document.getElementById("volunteerResponse").innerText =
+            "Thank you for signing up to volunteer!";
+          document.getElementById("volunteerResponse").style.color = "green";
+          document.getElementById("volunteerForm").reset();
+          setTimeout(() => {
+            document.getElementById("volunteerFormContainer").style.display =
+              "none";
+            document.getElementById("volunteerResponse").innerText = "";
+          }, 3000); // Hide the form after 3 seconds
+        } catch (error) {
+          console.error("Error submitting volunteer form:", error);
+          document.getElementById("volunteerResponse").innerText =
+            "Failed to submit volunteer form. Please try again.";
+          document.getElementById("volunteerResponse").style.color = "red";
+        }
+      }
+    </script>
+
+<script src="script.js"></script>
+
+    <section id="footerlinks">
+      <ul class="footer-links">
+        <li><a href="termsandconditions.html">Terms and Conditions</a></li>
+        <li><a href="shippingpolicy.html">Shipping Policy</a></li>
+        <li><a href="returnpolicy.html">Return And Refund Policy</a></li>
+        <li><a href="privacypolicy.html">Privacy Policy</a></li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>© 2023 FluffyNut. All rights reserved.</p>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,835 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.boogaloo-regular {
+    font-family: "Boogaloo", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+}
+
+/* Body Styling */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #b5f7fc;
+}
+
+/* Footer Styling */
+footer {
+    background-color: #ffffff;
+    color: black;
+    text-align: center;
+    padding: 10px;
+}
+
+#footerlinks {
+    background-color: #ffffff;
+    padding-top: 15px;
+    text-align: center;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.footer-links li {
+    margin: 0 15px;
+}
+
+.footer-links a {
+    text-decoration: none;
+    color: #333;
+    font-size: 16px;
+    transition: color 0.3s;
+}
+
+.footer-links a:hover {
+    color: #007bff;
+}
+
+@media (max-width: 768px) {
+    .footer-links {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .footer-links li {
+        margin-bottom: 10px;
+    }
+}
+
+/* Navbar Styling */
+.navbar {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+    right: 0;
+    background-color: transparent;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: none;
+    z-index: 10;
+}
+
+#top-left-logo a,
+#top-left-logo a:focus,
+#top-left-logo a:hover,
+#top-left-logo a:active {
+    text-decoration: none;
+    box-shadow: none;
+    outline: none;
+    background-color: #ffffff00;
+    z-index: 10;
+}
+
+#top-left-logo a img {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 80px;
+    height: 70px;
+    box-shadow: none;
+    outline: none;
+    z-index: 10;
+}
+
+/* Navbar links styling */
+.navbar-links {
+    display: flex;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.navbar-links li {
+    margin: 0 15px;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: black;
+    font-size: 18px;
+    padding: 10px;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+.navbar a:hover {
+    background-color: #444;
+}
+
+/* Hamburger icon */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: space-around;
+    height: 20px;
+    width: 25px;
+    cursor: pointer;
+}
+
+.hamburger .bar {
+    width: 100%;
+    height: 4px;
+    background-color: black;
+    margin: 3px 0;
+}
+
+/* Responsive Design for Hamburger Menu */
+@media (max-width: 768px) {
+    .navbar {
+        position: relative; /* Ensure the dropdown positions relative to the navbar */
+    }
+
+    .hamburger {
+        display: flex;
+        margin-left: auto;
+    }
+
+    .navbar-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 50px; /* Position right below the hamburger icon */
+        right: 0; /* Align to the right side of the screen */
+        background-color: #fff;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        width: 180px; /* Adjusted width for better visual balance */
+        border-radius: 5px;
+        z-index: 1000; /* Ensure it stays on top */
+    }
+
+    .navbar-links.active {
+        display: flex;
+    }
+
+    .navbar-links li {
+        margin: 10px 0;
+        text-align: center;
+    }
+
+    .navbar-links a {
+        color: black;
+        padding: 10px;
+        display: block;
+        text-decoration: none;
+    }
+
+    .navbar-links a:hover {
+        background-color: #eee;
+    }
+}
+
+.section-1 {
+    background-image: url('images/background1.png');
+    height: 67vh; /* Keep this */
+    background-color: #b5f7fc;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    position: relative;
+    padding: 3% 0; /* Adjust spacing */
+    min-height: 400px; /* Ensures it doesn’t collapse */
+    overflow: hidden;
+}
+
+
+#title {
+    font-size: clamp(45px, 6vw, 100px); /* Scales dynamically */
+    font-family: "Boogaloo", sans-serif;
+    color: #fffc61;
+    letter-spacing: 10px;
+    text-shadow: 2px 2px 4px rgb(0, 0, 0);
+    text-align: center;
+}
+#Motto {
+    font-size: clamp(20px, 4vw, 40px);
+    text-align: center;
+}
+
+.dog-container {
+    position: absolute;
+    bottom: -20px; /* Pushes the dogs below the wave */
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 2vw;
+    width: 100%;
+    z-index: 1; /* Lower than the wave */
+}
+
+
+.dog-container > div {
+    flex: 1 1 30%; /* Makes them responsive */
+    max-width: 30%;
+}
+
+.dog-container img {
+    max-width: 21vw; /* Default size */
+    height: auto;
+}
+
+/* Medium screens */
+@media (max-width: 1024px) {
+    .dog-container img {
+        max-width: 22vw;
+    }
+}
+
+/* Small screens */
+@media (max-width: 768px) {
+    .dog-container img {
+        max-width: 25vw;
+    }
+}
+
+/* Very small screens */
+@media (max-width: 480px) {
+    .dog-container img {
+        max-width: 30vw;
+    }
+}
+
+@media (max-width: 768px) {
+    .dog-container {
+        bottom: -30px; /* Push further down */
+    }
+}
+
+@media (max-width: 480px) {
+    .dog-container {
+        bottom: -40px; /* Even further down */
+    }
+}
+
+/* Hide dogs on smaller screens */
+@media (max-width: 768px) {
+    .dog-container {
+        display: none;
+    }
+}
+
+/* Make section-1 smaller on small screens */
+@media (max-width: 768px) {
+    .section-1 {
+        height: 50vh; /* Adjust to your liking */
+        min-height: 300px;
+    }
+}
+
+@media (max-width: 480px) {
+    .section-1 {
+        height: 40vh; /* Even smaller for very small screens */
+        min-height: 250px;
+    }
+}
+
+
+
+#dog1 {
+    transform: scale(1.5);
+    position: relative;
+    padding-left: 8vw; /* Responsive left padding */
+    top: -12vh; /* Moves up relative to screen height */
+}
+
+
+#dog3 {
+    transform: scale(1.4);
+    position: relative;
+    padding-left: 3vw; /* Responsive left padding */
+    top: -6vh; /* Moves up relative to screen height */
+}
+
+#dog2 {
+    transform: scale(1.6);
+    position: relative;
+    padding-left: 3vw;
+    top: -11vh; /* Moves the image upward; adjust the value as needed */
+}
+
+/* wave1*/
+.custom-shape-divider-bottom-1742834333 {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    overflow: hidden;
+    line-height: 0;
+    transform: rotate(180deg);
+    z-index: 5; /* Higher than the dogs */
+}
+
+
+
+.custom-shape-divider-bottom-1742834333 svg {
+    position: relative;
+    display: block;
+    width: calc(108% + 1.3px);
+    height: 100px;
+}
+
+.custom-shape-divider-bottom-1742834333 .shape-fill {
+    fill: #ffe8c6;
+}
+
+
+.content {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    width: 80%;
+    margin: 0 auto;
+    margin-top: 4vh;
+}
+
+/* Section Layout */
+.section-2 {
+    background-color: #ffe8c6;
+    background-image: url('images/background2.png');
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    padding: 20px 0; /* Reduce top/bottom padding if needed */
+}
+
+
+/* Content Wrapper */
+.content {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center; /* This ensures even spacing */
+    max-width: 1500px;
+    width: 100%;
+    gap: 300px; /* Increase spacing only slightly */
+}
+
+
+/* Image Styling */
+#whatwedoimg {
+    flex: 0 1 40%;
+    display: flex;
+    justify-content:flex-end;
+
+}
+
+#whatwedoimg img {
+    transform: scale(0.9);
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    object-fit: cover;
+    border: 2px solid #000000;
+    border-radius: 4px;
+    padding: 5px;
+    margin: 0; /* Remove margin to prevent extra spacing */
+}
+
+/* Text Layout */
+#whatwedotext {
+    flex: 1;
+    max-width: 1000px;
+    text-align: justify;
+    margin: 0 50px; /* Keep spacing balanced */
+}
+
+/* Heading Styling */
+#whatwedo {
+    font-weight: bold;
+    font-family: "Boogaloo", sans-serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    color: #000;
+    margin-bottom: 20px;
+}
+
+/* Paragraph Styling */
+#whatwedopara {
+    font-size: 20px;
+    line-height: 2;
+    color: #000;
+    margin-bottom: 20px;
+}
+
+/* Button Styling */
+#contactusbutton {
+    background-color: #a4effc;
+    color: #000;
+    font-size: 20px;
+    padding: 12px 25px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    text-align: center;
+    width: auto;
+    max-width: 200px;
+    margin-top: 20px;
+    display: block;
+}
+
+#contactusbutton a {
+    text-decoration: none;
+    color: inherit;
+}
+
+#contactusbutton:hover {
+    background-color: #1C84FF;
+}
+
+/* 📱 Responsive Layout for Smaller Screens */
+@media (max-width: 768px) {
+    .content {
+        flex-direction: column; /* Stack image above text */
+        text-align: center;
+        gap: 30px;
+    }
+
+    #whatwedoimg {
+        order: -1; /* Moves image above the text */
+    }
+
+    #whatwedotext {
+        text-align: center;
+        padding-left: 0; /* Remove padding */
+        margin-top: 0;
+    }
+
+    #contactusbutton {
+        margin: 20px auto; /* Center the button */
+    }
+}
+
+
+@media (min-width: 1024px) {
+    #whatwedotext {
+        margin-left: -29px; 
+    }
+}
+
+.section-3 {
+    background-color: #ffc979;
+    background-image: url('images/background2.png');
+    position: relative;
+    background-color: #d7d5ec;
+}
+
+/* What We Do Content */
+.what-we-do-container {
+    padding-top: 30px;
+    padding-bottom: 10vh;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 30px; /* Increased spacing between elements */
+    text-align: center;
+}
+
+.what-we-do-item {
+    margin-left: 30px;
+    margin-right: 30px;
+    flex: 1;
+    min-width: 300px;
+    max-width: 32%;
+    background: #ffffff7c;
+    padding: 25px; /* Increased padding */
+    border-radius: 10px;
+    line-height: 30px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.what-we-do-item img {
+    width: 100%;
+    max-height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.what-we-do-item h3 {
+    font-size: 22px;
+    margin: 20px 0 15px; /* Added spacing */
+}
+
+.what-we-do-item p {
+    font-size: 16px;
+    padding: 10px 0; /* Added spacing */
+}
+
+
+.custom-shape-divider-bottom-1742841276 {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    overflow: hidden;
+    line-height: 0;
+    transform: rotate(180deg);
+}
+
+.custom-shape-divider-bottom-1742841276 svg {
+    position: relative;
+    display: block;
+    width: calc(126% + 1.3px);
+    height: 55px;
+    transform: rotateY(180deg);
+}
+
+.custom-shape-divider-bottom-1742841276 .shape-fill {
+    fill: #f8e2b3;
+}
+
+/* Mobile screens */
+@media (max-width: 768px) {
+    .what-we-do-container {
+        flex-direction: column;
+        align-items: center;
+        padding-bottom: 100px; /* Reduce excessive padding */
+    }
+
+    .what-we-do-item {
+        max-width: 90%;
+        margin: 0 auto; /* Center the items */
+    }
+
+    .what-we-do-item img {
+        max-height: 150px; /* Reduce image height for small screens */
+    }
+
+    .section-3 {
+        height: auto; /* Allow content to determine height */
+        padding-bottom: 50px;
+    }
+}
+
+/* Tablet screens */
+@media (max-width: 1024px) {
+    .what-we-do-container {
+        justify-content: center;
+        gap: 20px;
+    }
+
+    .what-we-do-item {
+        max-width: 45%;
+    }
+}
+
+/* Adjust shape divider for small screens */
+@media (max-width: 768px) {
+    .custom-shape-divider-bottom-1742841276 svg {
+        height: 30px; /* Reduce shape size */
+        width: 100%;
+    }
+}
+
+.section-4 {
+    background-color: #f8e2b3;
+    background-image: url('images/background2.png');
+    min-height: 83vh; /* Allow it to expand naturally */
+    height: auto;
+    padding: 20px 0; /* Reduced padding for compact look */
+    overflow: hidden; /* Prevent overflow */
+}
+
+#aboutus {
+    font-weight: 300;
+    font-style: normal;
+    font-family: "Boogaloo", sans-serif;
+    font-size: 80px;
+    letter-spacing: 5px;
+    margin: 0 auto;
+    padding-bottom: 10px;
+    color: #000000;
+    text-align: center;
+}
+
+.aboutus-container {
+    display: flex;
+    flex-wrap: wrap; /* Allow stacking on smaller screens */
+    justify-content: center; /* Center items */
+    gap: 400px; /* Add space between items */    
+    text-align: center;
+    max-width: 100%; /* Keep within the section */
+    box-sizing: border-box;
+    margin: 0 auto;
+    padding: 0 50px; /* Ensures spacing on smaller screens */
+
+}
+
+.members {
+    flex: 1;
+    width: 100%;
+    max-width: 450px; /* Prevent it from being too wide */    
+    height: 620px;
+    background: #ffffff33;
+    padding: 15px;
+    border-radius: 12px;
+    line-height: 1.4;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.15);
+    box-sizing: border-box;
+}
+
+
+@media screen and (max-width: 768px) {
+    .aboutus-container {
+        gap: 20px; /* Reduce spacing for smaller screens */
+    }
+}
+
+#arundhati{
+    width: 100%;
+    height: auto; /* Maintain aspect ratio */    
+    max-height: 300px; /* Reduced height to fit within 60vh */
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+#saad{
+    width: 100%;
+    height: auto; /* Maintain aspect ratio */    
+    max-height: 300px; /* Reduced height to fit within 60vh */
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.members h3 {
+    font-size: 22px;
+    margin: 5px 0;
+}
+
+.members p {
+    font-size: 17px;
+    margin: 0;
+    padding: 5px 0;
+    text-align: justify;
+}
+
+@media screen and (max-width: 768px) {
+    .section-4 {
+        min-height: auto; /* Allow it to be auto on smaller screens */
+    }
+}
+
+@media screen and (max-width: 768px) {
+    #aboutus {
+        font-size: 50px; /* Reduce heading size */
+        letter-spacing: 2px;
+    }
+
+    .aboutus-container {
+        flex-direction: column; /* Stack elements */
+        align-items: center;
+    }
+
+    .members {
+        width: 90%; /* Prevent it from being too wide */
+        max-width: 400px;
+        height: auto;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    #aboutus {
+        font-size: 40px; /* Further reduce for smaller screens */
+    }
+
+    .members h3 {
+        font-size: 18px; /* Smaller font for smaller screens */
+    }
+
+    .members p {
+        font-size: 15px;
+    }
+}
+
+.section-5 {
+    display: flex;
+    align-items: center;
+    justify-content: center; /* Centers the text and image */
+    background-color: #ffd0d0;
+    background-image: url('images/background2.png');
+    min-height: 60vh; /* Allow flexible height */
+    padding: 20px;
+    flex-wrap: nowrap; /* Keeps text and image side by side */
+    gap: 400px; /* Adds space between text and image */
+}
+
+
+.story-text {
+    height: 100%;
+    width: 100%;
+    text-align: justify;
+    max-width: 450px;
+    background: rgba(255, 255, 255, 0.2); /* Light transparent background */
+    width: 45%; /* Use percentage instead of fixed width */
+    padding: 30px;
+    border-radius: 12px;
+    line-height: 30px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.15);
+    box-sizing: border-box;
+}
+
+.story-text {
+    max-height: 483px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Centers text vertically */
+    height: 100%; /* Match image height */
+}
+
+.story-text h2{
+    font-size: 37px;
+    padding-bottom: 2.5vh;
+    padding-top: 1.5vh;
+}
+
+.story-image {
+    width: 100%;
+    max-width: 450px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 40%;
+}
+
+.story-image img {
+    min-height: 483px;
+    height: 100%;
+    width: 100%; /* Scales correctly inside its container */
+    max-width: 400px; /* Prevents image from being too large */
+    min-width: 448px;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgb(0, 0, 0);
+}
+
+/* Responsive Fix */
+@media (max-width: 1024px) {
+    .section-5 {
+        flex-wrap: wrap; /* Allows wrapping for smaller screens */
+    }
+
+    .story-text {
+        width: 100%;
+        text-align: center;
+    }
+
+    .story-image {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+    }
+
+    .story-image img {
+        max-width: 300px; /* Smaller image on mobile */
+    }
+}
+
+@media (max-width: 768px) {
+    .section-5 {
+        flex-direction: column; /* Stack text and image on smaller screens */
+        gap: 50px; /* Reduce gap for smaller screens */
+    }
+}
+
+@media (max-width: 1024px) {
+    .story-image {
+        width: 60%; /* Make it smaller */
+        max-width: 350px; /* Reduce max size */
+        margin: 20px auto; /* Add margins */
+    }
+
+    .story-image img {
+        min-height: auto; /* Allow flexible height */
+        max-width: 300px; /* Reduce image size */
+        min-width: auto; /* Prevents forced width */
+    }
+}
+
+@media (max-width: 768px) {
+    .story-image {
+        width: 80%; /* Make it even smaller */
+        max-width: 280px; /* Reduce max size */
+        margin: 15px auto; /* More compact spacing */
+    }
+
+    .story-image img {
+        max-width: 250px; /* Shrinks more */
+    }
+}
+
+
+
+
+
