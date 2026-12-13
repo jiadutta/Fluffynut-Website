@@ -13,14 +13,43 @@ app.get("/config.js", (_req, res) => {
   const encodedUrl = JSON.stringify(publicWordPressUrl).replace(/</g, "\\u003c");
   res.type("application/javascript").send(`window.FLUFFYNUT_WORDPRESS_URL = ${encodedUrl};`);
 });
+app.use("/wp-json", async (req, res) => {
+  try {
+    const requestUrl = new URL(req.originalUrl, "http://localhost");
+    const route = requestUrl.pathname.slice("/wp-json".length) || "/";
+    const wordpressApiUrl = new URL(cmsInternalUrl);
+    wordpressApiUrl.searchParams.set("rest_route", route);
+    requestUrl.searchParams.forEach((value, key) => wordpressApiUrl.searchParams.append(key, value));
+
+    const headers = {};
+    if (req.headers["content-type"]) headers["content-type"] = req.headers["content-type"];
+    if (req.headers.accept) headers.accept = req.headers.accept;
+    const hasBody = !["GET", "HEAD"].includes(req.method);
+    const upstream = await fetch(wordpressApiUrl, {
+      method: req.method,
+      headers,
+      body: hasBody && req.body !== undefined ? JSON.stringify(req.body) : undefined,
+    });
+
+    for (const name of ["content-type", "cache-control", "link", "allow", "x-wp-total", "x-wp-totalpages"]) {
+      const value = upstream.headers.get(name);
+      if (value) res.set(name, value);
+    }
+    res.status(upstream.status).send(Buffer.from(await upstream.arrayBuffer()));
+  } catch (error) {
+    console.error("WordPress REST proxy failed:", error.message);
+    res.status(502).json({ message: "WordPress is not available. Please try again shortly." });
+  }
+});
 app.use(express.static(path.join(__dirname, "../frontend")));
 
 app.get("/api/health", async (_req, res) => {
   try {
-    const response = await fetch(`${cmsInternalUrl}/wp-json/`);
-    res.status(response.ok ? 200 : 503).json({
-      ok: response.ok,
-      cms: response.ok ? "wordpress" : "unavailable",
+    const response = await fetch(`${cmsInternalUrl}/?rest_route=/`);
+    const available = response.ok && (response.headers.get("content-type") || "").includes("application/json");
+    res.status(available ? 200 : 503).json({
+      ok: available,
+      cms: available ? "wordpress" : "unavailable",
       wordpressUrl: cmsInternalUrl,
     });
   } catch {

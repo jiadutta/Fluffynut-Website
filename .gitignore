@@ -22,3 +22,5 @@ frontend/images/fluffynut.WordPress.*.xml
 backend/frontend/
 sql code.txt
 wordpress.txt
+.local-wordpress/
+.wordpress-playground/

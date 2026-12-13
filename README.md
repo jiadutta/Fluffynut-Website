@@ -33,6 +33,24 @@ For an older local setup where WordPress is served by XAMPP at `http://localhost
 
 Health check: [http://localhost:3000/api/health](http://localhost:3000/api/health).
 
+## Run locally without Docker
+
+The Node backend uses the WordPress REST API, so you can also run a local WordPress preview through WordPress Playground. This route needs Node.js 24.18 or newer.
+
+1. In one PowerShell window, from the project root, run `./scripts/start-local-cms.ps1`. It mounts the FluffyNut plugin, keeps local WordPress data under `.local-wordpress/`, and opens WordPress with a local admin session.
+2. In a second PowerShell window, from the project root, run:
+
+   ```powershell
+   $env:PORT = "3100"
+   $env:PUBLIC_WORDPRESS_URL = "http://localhost:3100"
+   $env:CMS_INTERNAL_URL = "http://127.0.0.1:9400"
+   node backend/server.js
+   ```
+
+3. Open [http://localhost:3100](http://localhost:3100) for the website and [http://127.0.0.1:9400/wp-admin/](http://127.0.0.1:9400/wp-admin/) for the CMS. The Playground start command auto logs its local admin into the browser it opens.
+
+To test the forms, send a Contact message from `contact.html`, then open **Website Enquiries** in the CMS. For volunteer and adoption submissions, use the forms on **Get Involved**. To test the public animal and marketplace cards, first publish an Available animal or item in the CMS, then refresh the public page.
+
 ## Project layout
 
 - `frontend/`: public pages, styles, and images.
