@@ -31,7 +31,7 @@ app.get("/api/health", async (_req, res) => {
 app.get("/api/*", (req, res) => {
   res.status(410).json({
     error: "Content and form submissions are managed by WordPress.",
-    cms: `${wordpressUrl}/wp-admin/`,
+    cms: `${publicWordPressUrl}/wp-admin/`,
   });
 });
 
@@ -39,5 +39,5 @@ app.get("/", (_req, res) => res.sendFile(path.join(__dirname, "../frontend/index
 
 app.listen(port, () => {
   console.log(`FluffyNut website server listening on http://localhost:${port}`);
-  console.log(`WordPress CRM: ${wordpressUrl}/wp-admin/`);
+  console.log(`WordPress CRM: ${publicWordPressUrl}/wp-admin/`);
 });
