@@ -20,7 +20,7 @@ function fluffynut_register_content_types() {
 			'labels' => array( 'name' => $details[0], 'singular_name' => $details[1], 'add_new_item' => 'Add ' . $details[1], 'edit_item' => 'Edit ' . $details[1] ),
 			'public' => $details[3], 'show_in_rest' => true, 'rest_base' => $type,
 			'has_archive' => false, 'menu_icon' => $details[2],
-			'supports' => array( 'title', 'editor', 'thumbnail', 'excerpt' ),
+			'supports' => array( 'title', 'editor', 'thumbnail', 'excerpt', 'custom-fields' ),
 		) );
 	}
 	register_post_type( 'fluffy_enquiry', array(
