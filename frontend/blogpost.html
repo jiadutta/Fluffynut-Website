@@ -3,6 +3,8 @@
   <head>
     <title>Blog Post</title>
     <link rel="stylesheet" href="styles.css" />
+    <script src="/config.js"></script>
+    <script>window.FLUFFYNUT_WORDPRESS_URL = window.FLUFFYNUT_WORDPRESS_URL || "http://localhost/fluffynut";</script>
     <link rel="icon" type="image/png" href="images/logo.png" />
     <!-- Logo in tab header -->
   </head>
@@ -44,16 +46,17 @@
         const postId = urlParams.get("id");
 
         try {
-          const response = await fetch(
-            `http://localhost/fluffynut/wp-json/wp/v2/blog/${postId}?_embed`
-          );
+          const wordpressUrl = (window.FLUFFYNUT_WORDPRESS_URL || "http://localhost/fluffynut").replace(/\/$/, "");
+          const response = await fetch(`${wordpressUrl}/wp-json/wp/v2/blog/${postId}?_embed`);
+          if (!response.ok) throw new Error("Blog post not found");
           const blog = await response.json();
 
           document.getElementById("blog-title").textContent =
             blog.title.rendered;
-          document.getElementById("blog-image").src = blog.featured_media
-            ? blog._embedded["wp:featuredmedia"][0].source_url
-            : "placeholder.jpg";
+          const imageUrl = blog._embedded?.["wp:featuredmedia"]?.[0]?.source_url;
+          const image = document.getElementById("blog-image");
+          if (imageUrl) { image.src = imageUrl; image.alt = blog._embedded["wp:featuredmedia"][0].alt_text || blog.title.rendered; }
+          else { image.hidden = true; }
           document.getElementById("blog-content").innerHTML =
             blog.content.rendered;
         } catch (error) {

@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>FluffyNut - Get Involved</title>
     <link rel="stylesheet" href="GetInvolvedStyles.css" />
+    <script src="/config.js"></script>
+    <script>window.FLUFFYNUT_WORDPRESS_URL = window.FLUFFYNUT_WORDPRESS_URL || "http://localhost/fluffynut";</script>
     <link rel="stylesheet" href="styles.css" />  
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -121,25 +123,21 @@
     <script>
       async function fetchAnimals() {
         try {
-          const response = await fetch(
-            "http://localhost/fluffynut/wp-json/wp/v2/get_involved_entries?per_page=50"
-          );
+          const wordpressUrl = (window.FLUFFYNUT_WORDPRESS_URL || "http://localhost/fluffynut").replace(/\/$/, "");
+          const response = await fetch(`${wordpressUrl}/wp-json/wp/v2/fluffy_animal?per_page=50&_embed`);
+          if (!response.ok) throw new Error("Could not load animals");
           const animals = await response.json();
           const cardsContainer = document.getElementById("animalCards");
-
+          cardsContainer.replaceChildren();
+          if (!animals.length) { cardsContainer.textContent = "Pets looking for homes will appear here soon."; return; }
           animals.forEach((animal) => {
-            const imageUrl =
-              animal.featured_image_url || "https://via.placeholder.com/300";
             const card = document.createElement("div");
             card.classList.add("animal-card");
-
-            card.innerHTML = `
-                        <img src="${imageUrl}" alt="${animal.title.rendered}" class="animal-image">
-                        <h3>${animal.title.rendered}</h3>
-                        <p>${animal.content.rendered}</p>
-                        <button id="adoptbutton" onclick="openAdoptForm('${animal.title.rendered}')">Adopt/Foster</button>
-                    `;
-
+            const imageUrl = animal._embedded?.["wp:featuredmedia"]?.[0]?.source_url;
+            if (imageUrl) { const image = document.createElement("img"); image.src = imageUrl; image.alt = animal._embedded["wp:featuredmedia"][0].alt_text || animal.title.rendered; image.className = "animal-image"; card.appendChild(image); }
+            const title = document.createElement("h3"); title.textContent = animal.title.rendered; card.appendChild(title);
+            const description = document.createElement("div"); description.innerHTML = animal.content.rendered; card.appendChild(description);
+            const button = document.createElement("button"); button.type = "button"; button.id = "adoptbutton"; button.textContent = "Adopt/Foster"; button.addEventListener("click", () => openAdoptForm(animal.title.rendered)); card.appendChild(button);
             cardsContainer.appendChild(card);
           });
         } catch (error) {
@@ -164,7 +162,8 @@
         const responseMessage = document.getElementById("adoptResponse");
 
         try {
-          const response = await fetch("http://localhost:3000/api/adopt", {
+          const wordpressUrl = (window.FLUFFYNUT_WORDPRESS_URL || "http://localhost/fluffynut").replace(/\/$/, "");
+          const response = await fetch(`${wordpressUrl}/wp-json/fluffynut/v1/adoption`, {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
@@ -172,8 +171,7 @@
             body: JSON.stringify({ name, phone, email, animalName }),
           });
 
-          if (!response.ok)
-            throw new Error("Failed to submit adoption request");
+          if (!response.ok) { const error = await response.json(); throw new Error(error.message || "Failed to submit adoption request"); }
 
           const result = await response.json();
           responseMessage.innerText = result.message;
@@ -188,7 +186,7 @@
         } catch (error) {
           console.error("Error submitting adoption form:", error);
           responseMessage.innerText =
-            "Failed to submit adoption request. Please try again.";
+            error.message || "Failed to submit adoption request. Please try again.";
           responseMessage.style.color = "red";
         }
       }
@@ -260,7 +258,8 @@
         const skills = document.getElementById("volunteerSkills").value;
 
         try {
-          const response = await fetch("http://localhost:3000/api/volunteer", {
+          const wordpressUrl = (window.FLUFFYNUT_WORDPRESS_URL || "http://localhost/fluffynut").replace(/\/$/, "");
+          const response = await fetch(`${wordpressUrl}/wp-json/fluffynut/v1/volunteer`, {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
@@ -268,7 +267,7 @@
             body: JSON.stringify({ name, email, phone, skills }),
           });
 
-          if (!response.ok) throw new Error("Failed to submit volunteer form");
+          if (!response.ok) { const error = await response.json(); throw new Error(error.message || "Failed to submit volunteer form"); }
 
           document.getElementById("volunteerResponse").innerText =
             "Thank you for signing up to volunteer!";
@@ -282,7 +281,7 @@
         } catch (error) {
           console.error("Error submitting volunteer form:", error);
           document.getElementById("volunteerResponse").innerText =
-            "Failed to submit volunteer form. Please try again.";
+            error.message || "Failed to submit volunteer form. Please try again.";
           document.getElementById("volunteerResponse").style.color = "red";
         }
       }

@@ -1,0 +1,24 @@
+# Secrets and local runtime configuration
+.env
+.env.*
+!.env.example
+wp-config.php
+wp-config-local.php
+
+# Dependency trees, generated output, and local data
+**/node_modules/
+**/vendor/
+**/uploads/
+**/cache/
+**/logs/
+*.log
+coverage/
+dist/
+.DS_Store
+Thumbs.db
+
+# Downloaded WordPress export and editor scratch files
+frontend/images/fluffynut.WordPress.*.xml
+backend/frontend/
+sql code.txt
+wordpress.txt

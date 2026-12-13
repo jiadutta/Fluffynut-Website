@@ -1,0 +1,12 @@
+.git
+.env
+.env.*
+!.env.example
+**/node_modules/
+**/vendor/
+**/uploads/
+**/cache/
+**/logs/
+*.log
+frontend/images/fluffynut.WordPress.*.xml
+wordpress-railway-main/
