@@ -215,6 +215,8 @@ footer {
 #Motto {
     font-size: clamp(20px, 4vw, 40px);
     text-align: center;
+    position: relative;
+    z-index: 2;
 }
 
 .dog-container {
@@ -314,10 +316,10 @@ footer {
 }
 
 #dog2 {
-    transform: scale(1.6);
+    transform: scale(1.35);
     position: relative;
     padding-left: 3vw;
-    top: -11vh; /* Moves the image upward; adjust the value as needed */
+    top: -2vh;
 }
 
 /* wave1*/

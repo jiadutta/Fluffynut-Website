@@ -1,5 +1,5 @@
 // Set FLUFFYNUT_WORDPRESS_URL before this script if WordPress is hosted elsewhere.
-const FLUFFYNUT_WORDPRESS_URL = (window.FLUFFYNUT_WORDPRESS_URL || "http://localhost/fluffynut").replace(/\/$/, "");
+const FLUFFYNUT_WORDPRESS_URL = (window.FLUFFYNUT_WORDPRESS_URL || "/cms").replace(/\/$/, "");
 const FLUFFYNUT_API = `${FLUFFYNUT_WORDPRESS_URL}/wp-json`;
 
 const hamburger = document.querySelector(".hamburger");
@@ -11,7 +11,7 @@ async function loadBlogs() {
   if (!container) return;
   const section = document.getElementById("blog-posts");
   try {
-    const response = await fetch(`${FLUFFYNUT_API}/wp/v2/blog?per_page=50&_embed`);
+    const response = await fetch(`${FLUFFYNUT_API}/wp/v2/blog?per_page=20&_embed`);
     if (!response.ok) throw new Error("WordPress could not load blogs");
     const blogs = await response.json();
     container.replaceChildren();
@@ -38,7 +38,7 @@ async function loadMarketplace() {
   const container = document.getElementById("marketplace-container");
   if (!container) return;
   try {
-    const response = await fetch(`${FLUFFYNUT_API}/wp/v2/fluffy_market_item?per_page=50&_embed`);
+    const response = await fetch(`${FLUFFYNUT_API}/wp/v2/fluffy_market_item?per_page=20&_embed`);
     if (!response.ok) throw new Error("WordPress could not load marketplace items");
     const items = await response.json(); container.replaceChildren();
     if (!items.length) { const text = document.createElement("p"); text.className = "coming-soon"; text.textContent = "ITEMS COMING SOON!"; container.appendChild(text); return; }

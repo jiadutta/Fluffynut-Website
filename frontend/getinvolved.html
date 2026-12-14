@@ -6,7 +6,7 @@
     <title>FluffyNut - Get Involved</title>
     <link rel="stylesheet" href="GetInvolvedStyles.css" />
     <script src="/config.js"></script>
-    <script>window.FLUFFYNUT_WORDPRESS_URL = window.FLUFFYNUT_WORDPRESS_URL || "http://localhost/fluffynut";</script>
+    <script>window.FLUFFYNUT_WORDPRESS_URL = window.FLUFFYNUT_WORDPRESS_URL || "/cms";</script>
     <link rel="stylesheet" href="styles.css" />  
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -123,8 +123,8 @@
     <script>
       async function fetchAnimals() {
         try {
-          const wordpressUrl = (window.FLUFFYNUT_WORDPRESS_URL || "http://localhost/fluffynut").replace(/\/$/, "");
-          const response = await fetch(`${wordpressUrl}/wp-json/wp/v2/fluffy_animal?per_page=50&_embed`);
+          const wordpressUrl = (window.FLUFFYNUT_WORDPRESS_URL || "/cms").replace(/\/$/, "");
+          const response = await fetch(`${wordpressUrl}/wp-json/wp/v2/fluffy_animal?per_page=20&_embed`);
           if (!response.ok) throw new Error("Could not load animals");
           const animals = await response.json();
           const cardsContainer = document.getElementById("animalCards");
@@ -162,7 +162,7 @@
         const responseMessage = document.getElementById("adoptResponse");
 
         try {
-          const wordpressUrl = (window.FLUFFYNUT_WORDPRESS_URL || "http://localhost/fluffynut").replace(/\/$/, "");
+          const wordpressUrl = (window.FLUFFYNUT_WORDPRESS_URL || "/cms").replace(/\/$/, "");
           const response = await fetch(`${wordpressUrl}/wp-json/fluffynut/v1/adoption`, {
             method: "POST",
             headers: {
@@ -258,7 +258,7 @@
         const skills = document.getElementById("volunteerSkills").value;
 
         try {
-          const wordpressUrl = (window.FLUFFYNUT_WORDPRESS_URL || "http://localhost/fluffynut").replace(/\/$/, "");
+          const wordpressUrl = (window.FLUFFYNUT_WORDPRESS_URL || "/cms").replace(/\/$/, "");
           const response = await fetch(`${wordpressUrl}/wp-json/fluffynut/v1/volunteer`, {
             method: "POST",
             headers: {

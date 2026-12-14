@@ -4,7 +4,7 @@
     <title>Blog Post</title>
     <link rel="stylesheet" href="styles.css" />
     <script src="/config.js"></script>
-    <script>window.FLUFFYNUT_WORDPRESS_URL = window.FLUFFYNUT_WORDPRESS_URL || "http://localhost/fluffynut";</script>
+    <script>window.FLUFFYNUT_WORDPRESS_URL = window.FLUFFYNUT_WORDPRESS_URL || "/cms";</script>
     <link rel="icon" type="image/png" href="images/logo.png" />
     <!-- Logo in tab header -->
   </head>
@@ -46,7 +46,7 @@
         const postId = urlParams.get("id");
 
         try {
-          const wordpressUrl = (window.FLUFFYNUT_WORDPRESS_URL || "http://localhost/fluffynut").replace(/\/$/, "");
+          const wordpressUrl = (window.FLUFFYNUT_WORDPRESS_URL || "/cms").replace(/\/$/, "");
           const response = await fetch(`${wordpressUrl}/wp-json/wp/v2/blog/${postId}?_embed`);
           if (!response.ok) throw new Error("Blog post not found");
           const blog = await response.json();

@@ -6,7 +6,7 @@
     <title>FluffyNut - Contact Us</title>
     <link rel="stylesheet" href="styles.css" />
     <script src="/config.js"></script>
-    <script>window.FLUFFYNUT_WORDPRESS_URL = window.FLUFFYNUT_WORDPRESS_URL || "http://localhost/fluffynut";</script>
+    <script>window.FLUFFYNUT_WORDPRESS_URL = window.FLUFFYNUT_WORDPRESS_URL || "/cms";</script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -94,7 +94,7 @@
             const message = document.getElementById("message").value;
 
             try {
-              const wordpressUrl = (window.FLUFFYNUT_WORDPRESS_URL || "http://localhost/fluffynut").replace(/\/$/, "");
+              const wordpressUrl = (window.FLUFFYNUT_WORDPRESS_URL || "/cms").replace(/\/$/, "");
               const response = await fetch(
                 `${wordpressUrl}/wp-json/fluffynut/v1/contact`,
                 {
