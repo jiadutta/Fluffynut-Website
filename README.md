@@ -4,7 +4,7 @@ FluffyNut is an animal-welfare website for sharing rescue stories, finding homes
 for animals, connecting with volunteers, and supporting animal care through
 donations and a marketplace.
 
-**Live website: [FluffyNut - Get Involved](https://fluffynut.infinityfreeapp.com/getinvolved.html)**
+**Live website: [FluffyNut - Get Involved](https://fluffynut.infinityfreeapp.com/index.html)**
 
 ## Features
 
