@@ -1,61 +1,172 @@
-# FluffyNut Website and CMS
+# FluffyNut Website and WordPress CMS
 
-FluffyNut is a static website served by a small Node.js service and powered by WordPress for editable content and form submissions. The WordPress CRM plugin adds admin sections for Blogs, Pets for Adoption/Fostering, Marketplace Items, and Website Enquiries.
+FluffyNut is an animal-welfare website for sharing rescue stories, finding homes
+for animals, connecting with volunteers, and supporting animal care through
+donations and a marketplace.
 
-## Run the complete project locally
+**Live website: [FluffyNut - Get Involved](https://fluffynut.infinityfreeapp.com/getinvolved.html)**
 
-Requirements: Docker Desktop with Compose.
+## Features
 
-1. Copy `.env.example` to `.env`. The sample passwords are for local development only; replace them before exposing this stack to a network.
-2. From this directory, run `docker compose up --build`.
-3. Open the website at [http://localhost:3000](http://localhost:3000).
-4. On the first run, open [http://localhost:8080/wp-admin/install.php](http://localhost:8080/wp-admin/install.php) and finish WordPress's setup. In the local Compose stack, FluffyNut CMS loads automatically.
-5. Sign in to [WordPress admin](http://localhost:8080/wp-admin/). If REST endpoints return 404, open **Settings → Permalinks** and save once.
+- Home and About sections introducing the organisation and its work.
+- WordPress-powered blogs with featured images and individual article pages.
+- Adoption and fostering listings with animal-specific enquiry forms.
+- Volunteer registration and contact forms.
+- Marketplace listings with optional prices and an external ordering link.
+- Donations through a hosted Razorpay page.
+- A WordPress dashboard for managing content, availability, and website enquiries.
 
-The database and WordPress content are stored in named Docker volumes. To stop the stack, run `docker compose down`. To remove the local database and media too, run `docker compose down --volumes`.
+## Languages and technology
 
-## Manage content and enquiries
+| Layer | Technology | Role |
+|---|---|---|
+| Public website | HTML, CSS | Page structure, styling, and responsive layouts |
+| Browser interactions | Vanilla JavaScript, Fetch API | Loading CMS content, rendering cards, submitting forms, and navigation |
+| CMS and CRM | WordPress, PHP | Content editing, public REST APIs, and enquiry management |
+| Data storage | MySQL / WordPress database | Content, metadata, users, and private form submissions |
+| Media | WordPress Media Library | Featured images and other uploaded content |
+| Live hosting | InfinityFree | Public website and WordPress installation |
+| Alternative website server | Node.js, Express, CORS middleware | Static serving, runtime configuration, and a WordPress REST proxy |
+| Container infrastructure | Docker, Docker Compose | Repository-defined website, WordPress, and MySQL stack |
+| External services | Razorpay, Instagram | Hosted donations and marketplace ordering |
 
-Use the WordPress dashboard sidebar:
+## Website architecture
 
-- **Blogs**: write and publish public articles. Set the title, body, excerpt, and Featured image.
-- **Pets for Adoption/Fostering**: create animal profiles with a Featured image and description. Only items marked **Available** are shown publicly; mark them **Adopted** or **Fostered** when their status changes.
-- **Marketplace Items**: add a title, description, Featured image, and optional price. Mark sold out items **Sold out** to hide them from the public list.
-- **Website Enquiries**: review and follow up on Contact, Volunteer, and Adoption/Fostering submissions. Open an entry to see the message and submitted contact details.
+The live website serves the public HTML, CSS, and JavaScript from InfinityFree.
+WordPress runs under `/cms` on the same origin. The browser's public
+configuration points to that CMS, and JavaScript requests its REST endpoints.
 
-No custom SQL tables are required for the CRM. WordPress stores the content and submissions in its own database.
+```mermaid
+flowchart TD
+    Visitor["Visitor browser"]
+    Editor["Authorised WordPress dashboard user"]
 
-## Configuration
+    subgraph Hosting["InfinityFree hosting"]
+        Frontend["Static frontend: HTML, CSS, JavaScript"]
+        CMS["WordPress + FluffyNut CMS and CRM plugin /cms"]
+        Database["WordPress MySQL database"]
+        Media["WordPress media uploads"]
+    end
 
-The frontend gets its public WordPress URL from `/config.js`. Set `PUBLIC_WORDPRESS_URL` in `.env` when WordPress is hosted at another URL. `CMS_INTERNAL_URL` is used by the backend health check for server-to-server access.
+    Visitor -->|"Load pages and assets"| Frontend
+    Visitor -->|"Fetch content and submit forms via REST"| CMS
+    Editor -->|"Edit content and review enquiries"| CMS
+    CMS <--> Database
+    CMS -->|"Manage uploaded media"| Media
+    Visitor -->|"Load featured images"| Media
+    Visitor -->|"Donate Now"| Razorpay["Hosted Razorpay donation page"]
+    Visitor -->|"Marketplace Order Now"| Instagram["FluffyNut Instagram"]
+```
 
-For an older local setup where WordPress is served by XAMPP at `http://localhost/fluffynut`, the frontend falls back to that URL if opened without the Node server. To use another WordPress URL on a static deployment, set `window.FLUFFYNUT_WORDPRESS_URL` before the page scripts run.
+### 1. Content is managed in WordPress
 
-Health check: [http://localhost:3000/api/health](http://localhost:3000/api/health).
+The custom PHP plugin registers the content types used by the website:
 
-## Run locally without Docker
+| Dashboard section | Content type | Purpose |
+|---|---|---|
+| Blogs | `blog` | Public articles with titles, body text, excerpts, and featured images |
+| Pets for Adoption/Fostering | `fluffy_animal` | Animal profiles and availability |
+| Marketplace Items | `fluffy_market_item` | Item descriptions, featured images, optional prices, and availability |
+| Website Enquiries | `fluffy_enquiry` | Private Contact, Volunteer, and Adoption/Fostering submissions |
 
-The Node backend uses the WordPress REST API, so you can also run a local WordPress preview through WordPress Playground. This route needs Node.js 24.18 or newer.
+These records use WordPress's existing posts and metadata storage; the plugin
+does not create separate CRM database tables.
 
-1. In one PowerShell window, from the project root, run `./scripts/start-local-cms.ps1`. It mounts the FluffyNut plugin, keeps local WordPress data under `.local-wordpress/`, and opens WordPress with a local admin session.
-2. In a second PowerShell window, from the project root, run:
+For animal and marketplace lists, the plugin filters public REST queries to
+records marked **Available**. Mark animals **Adopted** or **Fostered**, and items
+**Sold out**, to remove them from those public lists.
 
-   ```powershell
-   $env:PORT = "3100"
-   $env:PUBLIC_WORDPRESS_URL = "http://localhost:3100"
-   $env:CMS_INTERNAL_URL = "http://127.0.0.1:9400"
-   node backend/server.js
-   ```
+### 2. JavaScript turns CMS responses into website content
 
-3. Open [http://localhost:3100](http://localhost:3100) for the website and [http://127.0.0.1:9400/wp-admin/](http://127.0.0.1:9400/wp-admin/) for the CMS. The Playground start command auto logs its local admin into the browser it opens.
+The frontend reads the public CMS URL from `window.FLUFFYNUT_WORDPRESS_URL`.
+On the live site this is `/cms`; pages load `/config.js` and also include a
+`/cms` fallback.
 
-To test the forms, send a Contact message from `contact.html`, then open **Website Enquiries** in the CMS. For volunteer and adoption submissions, use the forms on **Get Involved**. To test the public animal and marketplace cards, first publish an Available animal or item in the CMS, then refresh the public page.
+JavaScript requests JSON through the WordPress REST API, then builds blog,
+animal, and marketplace cards in the page. List requests use `_embed` to include
+featured-image information. Blog cards link to individual article pages.
 
-## Project layout
+Public content routes, relative to `/cms/wp-json`:
 
-- `frontend/`: public pages, styles, and images.
-- `backend/`: Node server, npm manifest, and FluffyNut WordPress plugin source.
-- `deploy/mu-plugins/`: local Compose loader that makes the CRM available automatically.
-- `compose.yaml` and `Dockerfile`: local stack for the site, WordPress, and MySQL.
+| Method | Route | Used for |
+|---|---|---|
+| GET | `/wp/v2/blog` | Blog listings |
+| GET | `/wp/v2/blog/<id>` | Individual articles |
+| GET | `/wp/v2/fluffy_animal` | Available adoption and fostering profiles |
+| GET | `/wp/v2/fluffy_market_item` | Available marketplace items |
 
-The full WordPress core checkout, database exports, local credentials, and dependency trees are intentionally kept out of this source repository.
+### 3. Forms become private CRM enquiries
+
+Contact, volunteer, and adoption/fostering forms send JSON to custom plugin
+endpoints:
+
+| Method | Route relative to `/cms/wp-json` | Submission |
+|---|---|---|
+| POST | `/fluffynut/v1/contact` | Name, email, and message |
+| POST | `/fluffynut/v1/volunteer` | Name, email, phone, and skills |
+| POST | `/fluffynut/v1/adoption` | Name, email, phone, and selected animal |
+
+The PHP handler validates required fields, sanitises submitted values, and
+saves a private `fluffy_enquiry` record with its associated metadata. The
+frontend displays the API response to the visitor.
+
+Authorised WordPress dashboard users can review submissions under
+**Website Enquiries**. This content type is not exposed through the public
+WordPress REST API. Form persistence belongs to WordPress, not to a separate
+Node.js-to-MySQL form service.
+
+### 4. Donations and ordering use external services
+
+**Donate Now** opens the hosted Razorpay donation page. Marketplace **Order Now**
+links open FluffyNut's Instagram page. The repository does not implement its own
+payment processor, shopping cart, or checkout.
+
+## Node.js server and repository infrastructure
+
+The repository also includes an alternative Express website server. It serves
+the frontend files, provides `/config.js`, proxies `/wp-json` requests to the
+configured WordPress installation, and exposes `/api/health` for CMS
+reachability checks.
+
+`PUBLIC_WORDPRESS_URL` controls the browser-facing CMS address, while
+`CMS_INTERNAL_URL` controls server-to-server WordPress access. These roles can
+be different when WordPress is behind a proxy or container network.
+
+The Docker Compose definition combines this website server with WordPress and
+MySQL, using persistent volumes for database and WordPress content. A
+must-use-plugin loader enables the custom CMS plugin in that stack.
+
+This infrastructure is distinct from the live InfinityFree arrangement shown
+above: the live frontend points directly to `/cms` and does not require the
+Express server between the browser and WordPress.
+
+## Project structure
+
+```text
+frontend/
+  index.html                Home and About sections
+  blog.html                 Blog listing
+  blogpost.html             Individual blog article
+  getinvolved.html          Adoption, fostering, volunteering, and donation links
+  marketplace.html          Marketplace listings
+  contact.html              Contact form
+  script.js                 Shared navigation and CMS content loading
+  *.css                     Website styles
+  images/                   Static website imagery
+backend/
+  server.js                 Alternative Express server, configuration, and REST proxy
+  package.json              Node.js dependencies
+  wordpress-plugin/
+    fluffynut-crm/
+      fluffynut-crm.php      Content types, metadata, REST routes, and enquiry storage
+deploy/
+  mu-plugins/
+    fluffynut-crm-loader.php Plugin loader for the Compose stack
+scripts/                    Supporting development utilities
+Dockerfile                  Website server container definition
+compose.yaml                Website, WordPress, MySQL, and persistent volumes
+.env.example                Configuration template, without production credentials
+```
+
+WordPress core, database exports, production credentials, and dependency trees
+are intentionally excluded from this source repository.
