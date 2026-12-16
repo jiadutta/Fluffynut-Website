@@ -6,6 +6,8 @@ donations and a marketplace.
 
 **Live website: [FluffyNut](https://fluffynut.infinityfreeapp.com/index.html)**
 
+**Dashboard: [FluffyNut WordPress Admin](https://fluffynut.infinityfreeapp.com/cms/wp-admin/)** (WordPress sign-in required.)
+
 ## Features
 
 - Home and About sections introducing the organisation and its work.
